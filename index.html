@@ -4,10 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>NEURO HV | AI Safety Monitoring</title>
 
-<!-- Firebase Chart Library -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
@@ -18,37 +16,26 @@
   --panel:#101b2e;
   --line:#243650;
   --cyan:#00e5ff;
-  --blue:#3685ff;
   --green:#00e5a0;
   --red:#ff4268;
   --text:#eaf4ff;
   --muted:#8296b1;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-  background:
-    radial-gradient(ellipse at 80% 0%,#102d4b 0%,transparent 40%),
-    var(--bg);
+  background:radial-gradient(ellipse at 80% 0%,#102d4b,transparent 40%),var(--bg);
   color:var(--text);
   font-family:Inter,sans-serif;
   min-height:100vh;
 }
 
-/* HEADER */
-
 header {
-  min-height:75px;
-  padding:15px 5%;
+  padding:17px 5%;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:15px;
   border-bottom:1px solid var(--line);
   background:#080e1c;
   position:sticky;
@@ -59,40 +46,25 @@ header {
 .logo {
   font-family:Orbitron,sans-serif;
   font-size:21px;
-  letter-spacing:2px;
   color:var(--cyan);
+  letter-spacing:2px;
 }
-
-.logo span {
-  color:white;
-}
+.logo span { color:white; }
 
 .header-right {
   display:flex;
-  gap:18px;
+  gap:15px;
   align-items:center;
-  font-size:12px;
   color:var(--muted);
-}
-
-.live-dot {
-  display:inline-block;
-  height:8px;
-  width:8px;
-  background:var(--green);
-  border-radius:50%;
-  margin-right:7px;
-  box-shadow:0 0 12px var(--green);
+  font-size:12px;
 }
 
 .container {
-  max-width:1450px;
   width:92%;
+  max-width:1450px;
   margin:auto;
   padding:35px 0;
 }
-
-/* HERO */
 
 .hero {
   display:flex;
@@ -111,28 +83,32 @@ header {
 
 h1 {
   font-family:Orbitron,sans-serif;
-  font-size:clamp(23px,3vw,36px);
+  font-size:clamp(22px,3vw,35px);
   margin-bottom:10px;
 }
 
-.hero p {
-  color:var(--muted);
-  font-size:13px;
-}
+.hero p,.muted { color:var(--muted); font-size:13px; }
 
-.system-pill {
+.pill {
   background:#101e32;
   border:1px solid var(--line);
+  padding:12px 18px;
   border-radius:30px;
-  padding:13px 18px;
   font-size:12px;
 }
 
-/* SECTION */
+.dot {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+  margin-right:7px;
+}
 
 .section-title {
   font-size:14px;
-  font-weight:700;
   letter-spacing:1px;
   margin:30px 0 16px;
   display:flex;
@@ -142,213 +118,200 @@ h1 {
 
 .section-title:before {
   content:"";
-  height:18px;
   width:4px;
+  height:18px;
   background:var(--cyan);
   border-radius:4px;
 }
 
-/* CARDS */
-
 .grid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:16px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
 }
 
-.card {
+.card,.panel {
   background:linear-gradient(145deg,#15263d,#0c1525);
   border:1px solid var(--line);
   border-radius:14px;
-  padding:23px;
-  transition:.3s;
-  position:relative;
-  overflow:hidden;
+  padding:22px;
   min-width:0;
 }
 
+.card {
+  transition:.25s;
+}
 .card:hover {
   border-color:var(--cyan);
   transform:translateY(-3px);
-  box-shadow:0 8px 30px #00d9ff12;
 }
 
-.icon {
-  font-size:24px;
-  margin-bottom:15px;
-}
+.icon { font-size:24px; margin-bottom:15px; }
 
 .card-label {
-  color:var(--muted);
   font-size:11px;
-  margin-bottom:18px;
-  letter-spacing:.5px;
+  color:var(--muted);
+  margin-bottom:17px;
 }
 
 .card-value {
   font-family:Orbitron,sans-serif;
-  font-size:27px;
-  font-weight:700;
+  font-size:26px;
   color:var(--cyan);
   overflow-wrap:anywhere;
 }
 
 .card-note {
-  color:var(--muted);
   font-size:11px;
-  margin-top:13px;
+  color:var(--muted);
+  margin-top:12px;
 }
-
-/* STATUS */
 
 .status {
   display:inline-block;
-  padding:9px 14px;
+  padding:8px 13px;
   border-radius:30px;
-  font-size:11px;
+  font-size:10px;
   font-weight:700;
   letter-spacing:1px;
 }
 
 .normal {
-  background:#00e5a018;
   color:var(--green);
+  background:#00e5a018;
   border:1px solid #00e5a044;
 }
 
 .fault {
-  background:#ff42681b;
   color:var(--red);
+  background:#ff42681b;
   border:1px solid #ff426855;
-  animation:pulse 1.5s infinite;
 }
 
 .waiting {
-  background:#8092a41a;
   color:#9baec5;
+  background:#8092a41a;
   border:1px solid #8092a444;
 }
-
-@keyframes pulse {
-  50% { box-shadow:0 0 15px #ff426855; }
-}
-
-/* PANELS */
 
 .main-grid {
   display:grid;
   grid-template-columns:1.4fr 1fr;
-  gap:16px;
-}
-
-.panel {
-  background:linear-gradient(145deg,#14243a,#0c1525);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:23px;
-  min-width:0;
+  gap:15px;
 }
 
 .panel-heading {
   font-size:14px;
-  margin-bottom:20px;
   font-weight:700;
+  margin-bottom:20px;
 }
 
-.chart-area {
-  height:270px;
-  position:relative;
-}
-
-/* AI PANEL */
+.chart-area { height:260px; }
 
 .ai-panel {
-  background:
-    radial-gradient(circle at 90% 10%,#007dff22,transparent 40%),
-    linear-gradient(145deg,#14243a,#0c1525);
-  border:1px solid #126a94;
+  border-color:#126a94;
+  background:radial-gradient(circle at 90% 10%,#007dff22,transparent 40%),#101b2e;
 }
 
 .ai-heading {
   font-family:Orbitron,sans-serif;
   color:var(--cyan);
-  font-size:15px;
-  margin-bottom:18px;
+  font-size:14px;
 }
 
 .ai-orb {
   width:75px;
   height:75px;
-  margin:15px auto 22px;
-  border-radius:50%;
   border:2px solid var(--cyan);
-  box-shadow:0 0 25px #00e5ff44,inset 0 0 20px #00e5ff33;
+  border-radius:50%;
+  margin:25px auto;
   display:grid;
   place-items:center;
   font-size:30px;
-  animation:glow 3s infinite alternate;
+  box-shadow:0 0 25px #00e5ff55;
+  animation:glow 2s infinite alternate;
 }
 
 @keyframes glow {
-  to {
-    box-shadow:0 0 35px #00e5ff77,inset 0 0 25px #00e5ff55;
-  }
+  to { box-shadow:0 0 40px #00e5ff99; }
 }
 
 .ai-message {
+  text-align:center;
   color:#c3d5ec;
   font-size:13px;
-  line-height:1.9;
-  text-align:center;
+  line-height:1.8;
 }
 
 .ai-status {
-  margin-top:20px;
   text-align:center;
   color:var(--green);
+  margin-top:18px;
   font-size:11px;
-  letter-spacing:1px;
 }
 
-/* ALERT */
-
-.alert-box {
+.alert {
   display:none;
-  border:1px solid var(--red);
   background:#ff426815;
-  padding:17px;
+  border:1px solid var(--red);
+  color:#ff9aaa;
+  padding:16px;
   border-radius:12px;
   margin-bottom:20px;
-  color:#ff9aaa;
   font-size:13px;
 }
+.alert.show { display:block; }
 
-.alert-box.show {
-  display:block;
+.toolbar {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:18px;
 }
 
-/* TABLE */
-
-.table-wrap {
-  overflow-x:auto;
+input {
+  background:#091426;
+  border:1px solid var(--line);
+  color:white;
+  padding:12px;
+  border-radius:7px;
+  outline:none;
+  min-width:180px;
+  flex:1;
 }
+
+button {
+  border:0;
+  border-radius:7px;
+  padding:12px 17px;
+  background:#087caa;
+  color:white;
+  cursor:pointer;
+  font-weight:600;
+}
+
+button:hover { background:#00a6d6; }
+
+.table-wrap { overflow-x:auto; }
 
 table {
   width:100%;
   border-collapse:collapse;
-  min-width:680px;
+  min-width:850px;
   font-size:12px;
 }
 
 th {
-  color:var(--cyan);
   background:#0c1728;
+  color:var(--cyan);
   text-align:left;
-  padding:15px;
+  padding:14px;
+  white-space:nowrap;
 }
 
 td {
-  padding:15px;
+  padding:14px;
   border-bottom:1px solid var(--line);
   color:#bdcce0;
 }
@@ -356,264 +319,221 @@ td {
 .empty {
   text-align:center;
   color:var(--muted);
+  padding:25px;
 }
 
-/* FOOTER */
+.info-row {
+  color:var(--muted);
+  font-size:12px;
+  line-height:2.2;
+  overflow-wrap:anywhere;
+}
 
 footer {
   text-align:center;
   color:var(--muted);
   padding:28px;
-  font-size:11px;
   border-top:1px solid var(--line);
   margin-top:35px;
+  font-size:11px;
 }
 
 @media(max-width:950px) {
-  .grid {grid-template-columns:repeat(2,1fr);}
-  .main-grid {grid-template-columns:1fr;}
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .main-grid { grid-template-columns:1fr; }
 }
 
 @media(max-width:550px) {
-  header {padding:15px 4%;}
-  .logo {font-size:16px;}
-  .header-right {font-size:10px;gap:8px;}
-  .container {width:94%;padding-top:25px;}
-  .hero {align-items:flex-start;flex-direction:column;}
-  .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
-  .card {padding:15px;}
-  .card-value {font-size:19px;}
-  .card-label {font-size:9px;}
-  .panel {padding:15px;}
-  .system-pill {font-size:11px;}
+  header { padding:15px 4%; }
+  .logo { font-size:16px; }
+  .header-right { font-size:10px; gap:7px; }
+  .container { width:94%; }
+  .hero { flex-direction:column; align-items:flex-start; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .card { padding:14px; }
+  .card-value { font-size:19px; }
+  .card-label { font-size:9px; }
+  .panel { padding:15px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
-
   <div class="logo">NEURO<span>HV</span></div>
-
   <div class="header-right">
-    <span><i class="live-dot"></i><span id="connection">CONNECTING</span></span>
+    <span><i class="dot"></i><span id="connection">CONNECTING</span></span>
     <span id="clock">--:--:--</span>
   </div>
-
 </header>
 
 <main class="container">
 
-  <!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="eyebrow">INTELLIGENT INDUSTRIAL MONITORING</div>
+    <h1>AI SAFETY CONTROL CENTER</h1>
+    <p>High Voltage Detection & Environmental Intelligence</p>
+  </div>
+  <div class="pill"><i class="dot"></i>ESP32 + FIREBASE</div>
+</section>
 
-  <section class="hero">
+<div class="alert" id="alertBox">
+  ⚠ HIGH VOLTAGE FAULT REPORTED! Inspect the electrical equipment.
+</div>
 
-    <div>
-      <div class="eyebrow">INTELLIGENT INDUSTRIAL MONITORING</div>
-      <h1>AI SAFETY CONTROL CENTER</h1>
-      <p>High Voltage Detection & Environmental Intelligence</p>
-    </div>
+<div class="section-title">LIVE SENSOR INTELLIGENCE</div>
 
-    <div class="system-pill">
-      <span class="live-dot"></span>
-      ESP32 + FIREBASE
-    </div>
+<section class="grid">
 
-  </section>
-
-  <!-- ALERT -->
-
-  <div class="alert-box" id="alertBox">
-    ⚠ HIGH VOLTAGE FAULT REPORTED! Check the relay and electrical equipment immediately.
+  <div class="card">
+    <div class="icon">🌡️</div>
+    <div class="card-label">TEMPERATURE</div>
+    <div class="card-value" id="temperature">-- °C</div>
+    <div class="card-note">DHT11 / LIVE</div>
   </div>
 
-  <!-- LIVE SENSOR -->
+  <div class="card">
+    <div class="icon">💧</div>
+    <div class="card-label">HUMIDITY</div>
+    <div class="card-value" id="humidity">-- %</div>
+    <div class="card-note">DHT11 / LIVE</div>
+  </div>
 
-  <div class="section-title">LIVE SENSOR INTELLIGENCE</div>
+  <div class="card">
+    <div class="icon">⚡</div>
+    <div class="card-label">TOTAL HV FAULTS</div>
+    <div class="card-value" id="faultCount">0</div>
+    <div class="card-note">PERMANENT RECORDS</div>
+  </div>
 
-  <section class="grid">
+  <div class="card">
+    <div class="icon">📡</div>
+    <div class="card-label">ESP32 WIFI</div>
+    <span class="status waiting" id="wifiStatus">WAITING</span>
+    <div class="card-note">NETWORK STATUS</div>
+  </div>
 
-    <div class="card">
-      <div class="icon">🌡️</div>
-      <div class="card-label">TEMPERATURE</div>
-      <div class="card-value" id="temperature">-- °C</div>
-      <div class="card-note">DHT11 / LIVE DATA</div>
+</section>
+
+<div class="section-title">POWER SYSTEM STATUS</div>
+
+<section class="grid">
+
+  <div class="card">
+    <div class="card-label">HIGH VOLTAGE</div>
+    <span class="status waiting" id="hvStatus">WAITING</span>
+  </div>
+
+  <div class="card">
+    <div class="card-label">RELAY CONTROL</div>
+    <span class="status waiting" id="relayStatus">WAITING</span>
+  </div>
+
+  <div class="card">
+    <div class="card-label">SENSOR CONNECTION</div>
+    <span class="status waiting" id="sensorStatus">WAITING</span>
+  </div>
+
+  <div class="card">
+    <div class="card-label">SYSTEM HEALTH</div>
+    <span class="status waiting" id="healthStatus">WAITING</span>
+  </div>
+
+</section>
+
+<div class="section-title">AI ANALYTICS & SYSTEM INTELLIGENCE</div>
+
+<section class="main-grid">
+
+  <div class="panel">
+    <div class="panel-heading">LIVE ENVIRONMENTAL ANALYTICS</div>
+    <div class="chart-area">
+      <canvas id="sensorChart"></canvas>
     </div>
+  </div>
 
-    <div class="card">
-      <div class="icon">💧</div>
-      <div class="card-label">HUMIDITY</div>
-      <div class="card-value" id="humidity">-- %</div>
-      <div class="card-note">DHT11 / LIVE DATA</div>
+  <div class="panel ai-panel">
+    <div class="ai-heading">✦ AI SYSTEM ANALYST</div>
+    <div class="ai-orb">✧</div>
+    <div class="ai-message" id="aiMessage">
+      Waiting for ESP32 sensor information...
     </div>
+    <div class="ai-status" id="aiStatus">INITIALIZING</div>
+  </div>
 
-    <div class="card">
-      <div class="icon">⚡</div>
-      <div class="card-label">TOTAL HV FAULTS</div>
-      <div class="card-value" id="faultCount">0</div>
-      <div class="card-note">RECORDED EVENTS</div>
-    </div>
+</section>
 
-    <div class="card">
-      <div class="icon">📡</div>
-      <div class="card-label">ESP32 WIFI</div>
-      <span class="status waiting" id="wifiStatus">WAITING</span>
-      <div class="card-note">NETWORK STATUS</div>
-    </div>
+<div class="section-title">COMPLETE FAULT MANAGEMENT DATABASE</div>
 
-  </section>
+<section class="panel">
 
-  <!-- SYSTEM STATUS -->
+  <div class="panel-heading">PERMANENT FAULT EVENT HISTORY</div>
 
-  <div class="section-title">POWER SYSTEM STATUS</div>
+  <div class="toolbar">
 
-  <section class="grid">
+    <input
+      id="faultSearch"
+      type="search"
+      placeholder="Search fault ID, date, reason or status..."
+    >
 
-    <div class="card">
-      <div class="card-label">HIGH VOLTAGE DETECTION</div>
-      <span class="status waiting" id="hvStatus">WAITING</span>
-    </div>
+    <button id="exportCSV">↓ Export CSV</button>
 
-    <div class="card">
-      <div class="card-label">RELAY CONTROL</div>
-      <span class="status waiting" id="relayStatus">WAITING</span>
-    </div>
+  </div>
 
-    <div class="card">
-      <div class="card-label">SENSOR CONNECTION</div>
-      <span class="status waiting" id="sensorStatus">WAITING</span>
-    </div>
+  <p class="card-note" id="recordCount" style="margin-bottom:15px">
+    Total Records: 0
+  </p>
 
-    <div class="card">
-      <div class="card-label">SYSTEM HEALTH</div>
-      <span class="status waiting" id="healthStatus">WAITING</span>
-    </div>
+  <div class="table-wrap">
 
-  </section>
+    <table>
+      <thead>
+        <tr>
+          <th>FAULT ID</th>
+          <th>DATE</th>
+          <th>TIME</th>
+          <th>TEMP</th>
+          <th>HUMIDITY</th>
+          <th>REASON</th>
+          <th>HV STATUS</th>
+          <th>RELAY</th>
+          <th>WIFI</th>
+          <th>STATUS</th>
+          <th>UPTIME</th>
+        </tr>
+      </thead>
 
-  <!-- AI ANALYTICS -->
+      <tbody id="faultTable">
+        <tr><td colspan="11" class="empty">Waiting for Firebase...</td></tr>
+      </tbody>
+    </table>
 
-  <div class="section-title">AI ANALYTICS & SYSTEM INTELLIGENCE</div>
+  </div>
 
-  <section class="main-grid">
+</section>
 
-    <div class="panel">
+<div class="section-title">SYSTEM INFORMATION</div>
 
-      <div class="panel-heading">
-        LIVE ENVIRONMENTAL ANALYTICS
-      </div>
-
-      <div class="chart-area">
-        <canvas id="sensorChart"></canvas>
-      </div>
-
-    </div>
-
-    <div class="panel ai-panel">
-
-      <div class="ai-heading">✦ AI SYSTEM ANALYST</div>
-
-      <div class="ai-orb">✧</div>
-
-      <div class="ai-message" id="aiMessage">
-        Initializing sensor intelligence.
-        Waiting for ESP32 data...
-      </div>
-
-      <div class="ai-status" id="aiStatus">
-        SYSTEM INITIALIZING
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- FAULT HISTORY -->
-
-  <div class="section-title">FAULT EVENT DATABASE</div>
-
-  <section class="panel">
-
-    <div class="panel-heading">
-      HIGH VOLTAGE EVENT HISTORY
-    </div>
-
-    <div class="table-wrap">
-
-      <table>
-
-        <thead>
-          <tr>
-            <th>EVENT ID</th>
-            <th>TIMESTAMP</th>
-            <th>FAULT REASON</th>
-            <th>TEMP</th>
-            <th>HUMIDITY</th>
-            <th>STATUS</th>
-          </tr>
-        </thead>
-
-        <tbody id="faultTable">
-
-          <tr>
-            <td colspan="6" class="empty">
-              Waiting for Firebase records...
-            </td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-  </section>
-
-  <!-- SYSTEM INFORMATION -->
-
-  <div class="section-title">SYSTEM INFORMATION</div>
-
-  <section class="panel">
-
-    <p class="card-note">
-      FIREBASE AUTHENTICATION:
-      <strong id="authStatus">WAITING</strong>
-    </p>
-
-    <p class="card-note">
-      LAST SENSOR UPDATE:
-      <strong id="updatedAt">Waiting...</strong>
-    </p>
-
-    <p class="card-note">
-      DATABASE:
-      <strong>PROJECT-29B9F</strong>
-    </p>
-
-    <p class="card-note">
-      DATA SOURCE: ESP32 + DHT11 + FIREBASE REALTIME DATABASE
-    </p>
-
-  </section>
+<section class="panel">
+  <div class="info-row">
+    Firebase Authentication: <strong id="authStatus">WAITING</strong><br>
+    Last Sensor Update: <strong id="updatedAt">Waiting...</strong><br>
+    Firebase Project: <strong>project-29b9f</strong><br>
+    Database: <strong>Realtime Database - Singapore</strong><br>
+    Data Source: <strong>ESP32 + DHT11</strong>
+  </div>
+</section>
 
 </main>
 
 <footer>
-
   NEURO HV | AI-INSPIRED INDUSTRIAL SAFETY MONITORING
-
   <br><br>
-
   ESP32 • IOT • FIREBASE • REAL-TIME ANALYTICS
-
 </footer>
-
-<!-- =====================================
-          FIREBASE JAVASCRIPT
-===================================== -->
 
 <script type="module">
 
@@ -633,42 +553,29 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-/* =====================================
-           FIREBASE CONFIG
-===================================== */
+/* ==================================
+          FIREBASE CONFIG
+================================== */
 
 const firebaseConfig = {
-
   apiKey: "AIzaSyDToNXfzoj4xtY8otKYQoQN2-x6iBsNlR8",
-
   authDomain: "project-29b9f.firebaseapp.com",
-
-  databaseURL:
-  "https://project-29b9f-default-rtdb.asia-southeast1.firebasedatabase.app",
-
+  databaseURL: "https://project-29b9f-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "project-29b9f",
-
   storageBucket: "project-29b9f.firebasestorage.app",
-
   messagingSenderId: "316581876124",
-
   appId: "1:316581876124:web:0d25f02049d7e06bf1f859"
-
 };
 
-/* =====================================
-          INITIALIZE FIREBASE
-===================================== */
-
 const app = initializeApp(firebaseConfig);
-
 const db = getDatabase(app);
-
 const auth = getAuth(app);
 
-/* =====================================
-              VARIABLES
-===================================== */
+const $ = id => document.getElementById(id);
+
+/* ==================================
+          GLOBAL VARIABLES
+================================== */
 
 let temperature = null;
 let humidity = null;
@@ -679,120 +586,82 @@ let wifi = "UNKNOWN";
 
 let lastSensorReceived = 0;
 let lastChartTime = 0;
+let allFaultRecords = [];
 
-const $ = id => document.getElementById(id);
-
-/* =====================================
-              STATUS UPDATE
-===================================== */
+/* ==================================
+          STATUS FUNCTION
+================================== */
 
 function setStatus(id, value, normalValue) {
 
-  const element = $(id);
+  const el = $(id);
 
-  element.textContent = value || "UNKNOWN";
+  el.textContent = value || "UNKNOWN";
 
-  element.className = "status " +
+  el.className = "status " +
     (value === normalValue ? "normal" : "fault");
-
 }
 
-function setWaiting(id, message) {
+function setWaiting(id, value) {
 
-  $(id).textContent = message;
+  $(id).textContent = value;
 
   $(id).className = "status waiting";
-
 }
 
-/* =====================================
-              AI ANALYSIS
-===================================== */
+/* ==================================
+          AI ANALYSIS
+================================== */
 
 function updateAI() {
-
-  const messages = [];
 
   if (temperature === null || humidity === null) {
 
     $("aiMessage").textContent =
-      "Waiting for valid temperature and humidity readings from the ESP32.";
+      "Waiting for valid sensor readings from ESP32.";
 
     $("aiStatus").textContent = "SENSOR DATA PENDING";
 
     return;
   }
 
+  let messages = [];
+
   if (hv === "FAULT") {
-
-    messages.push(
-      "CRITICAL: High voltage fault reported by the ESP32. Inspect the equipment."
-    );
-
+    messages.push("CRITICAL: High voltage fault reported.");
   }
 
   if (relay === "TRIPPED") {
-
-    messages.push(
-      "Relay is tripped. Keep the system isolated until inspection and authorized reset."
-    );
-
+    messages.push("Relay is tripped. Inspection is required.");
   }
 
   if (temperature >= 70) {
-
-    messages.push(
-      "CRITICAL temperature reading. Equipment inspection is required."
-    );
-
+    messages.push("Critical temperature reading.");
   } else if (temperature >= 60) {
-
-    messages.push(
-      "Temperature has reached the configured warning threshold."
-    );
-
+    messages.push("Temperature warning threshold reached.");
   } else {
-
-    messages.push(
-      "Temperature is below the configured 60 degree warning threshold."
-    );
-
+    messages.push("Temperature is below the 60°C warning threshold.");
   }
 
   if (humidity >= 80) {
-
-    messages.push(
-      "Humidity is high. Check the equipment environment."
-    );
-
-  } else {
-
-    messages.push(
-      "Humidity is below the dashboard advisory threshold of 80 percent."
-    );
-
+    messages.push("High humidity advisory.");
   }
 
   if (wifi !== "CONNECTED") {
-
-    messages.push(
-      "ESP32 WiFi connection is not confirmed."
-    );
-
+    messages.push("ESP32 WiFi is not confirmed connected.");
   }
 
   $("aiMessage").textContent = messages.join(" ");
 
   $("aiStatus").textContent =
     hv === "FAULT" || relay === "TRIPPED"
-    ? "FAULT CONDITION REPORTED"
-    : "RULE-BASED ANALYSIS COMPLETE";
-
+      ? "FAULT CONDITION REPORTED"
+      : "RULE-BASED ANALYSIS COMPLETE";
 }
 
-/* =====================================
-          SENSOR HEALTH
-===================================== */
+/* ==================================
+          HEALTH MONITORING
+================================== */
 
 function updateHealth() {
 
@@ -801,13 +670,9 @@ function updateHealth() {
     Date.now() - lastSensorReceived < 20000;
 
   if (fresh) {
-
     setStatus("sensorStatus", "ONLINE", "ONLINE");
-
   } else {
-
     setWaiting("sensorStatus", "OFFLINE");
-
   }
 
   const healthy =
@@ -817,128 +682,93 @@ function updateHealth() {
     wifi === "CONNECTED";
 
   if (healthy) {
-
     setStatus("healthStatus", "NORMAL", "NORMAL");
-
   } else {
-
     setWaiting("healthStatus", "CHECK");
-
   }
 
   $("connection").textContent =
     fresh ? "LIVE DATA" : "WAITING";
-
 }
 
-/* =====================================
-              CHART
-===================================== */
+/* ==================================
+          SENSOR CHART
+================================== */
 
-const chart = new Chart(
-  $("sensorChart"),
-  {
-    type: "line",
+const chart = new Chart($("sensorChart"), {
 
-    data: {
+  type: "line",
 
-      labels: [],
+  data: {
 
-      datasets: [
+    labels: [],
 
-        {
-          label: "Temperature °C",
+    datasets: [
 
-          data: [],
-
-          borderColor: "#00e5ff",
-
-          backgroundColor: "#00e5ff20",
-
-          fill: true,
-
-          tension: 0.4
-        },
-
-        {
-          label: "Humidity %",
-
-          data: [],
-
-          borderColor: "#3685ff",
-
-          backgroundColor: "#3685ff20",
-
-          fill: true,
-
-          tension: 0.4
-        }
-
-      ]
-
-    },
-
-    options: {
-
-      responsive: true,
-
-      maintainAspectRatio: false,
-
-      animation: { duration: 300 },
-
-      plugins: {
-
-        legend: {
-
-          labels: { color: "#c5d6e9" }
-
-        }
-
+      {
+        label: "Temperature °C",
+        data: [],
+        borderColor: "#00e5ff",
+        backgroundColor: "#00e5ff20",
+        fill: true,
+        tension: 0.4
       },
 
-      scales: {
+      {
+        label: "Humidity %",
+        data: [],
+        borderColor: "#3685ff",
+        backgroundColor: "#3685ff20",
+        fill: true,
+        tension: 0.4
+      }
 
-        x: {
+    ]
 
-          ticks: { color: "#8195b0" },
+  },
 
-          grid: { color: "#20334c" }
+  options: {
 
-        },
+    responsive: true,
+    maintainAspectRatio: false,
 
-        y: {
+    plugins: {
+      legend: {
+        labels: { color: "#c5d6e9" }
+      }
+    },
 
-          ticks: { color: "#8195b0" },
+    scales: {
 
-          grid: { color: "#20334c" }
+      x: {
+        ticks: { color: "#8195b0" },
+        grid: { color: "#20334c" }
+      },
 
-        }
-
+      y: {
+        ticks: { color: "#8195b0" },
+        grid: { color: "#20334c" }
       }
 
     }
 
   }
-);
 
-/* =====================================
-         UPDATE SENSOR CHART
-===================================== */
+});
+
+/* ==================================
+          CHART UPDATE
+================================== */
 
 function updateChart() {
 
   if (temperature === null || humidity === null) return;
 
-  const now = Date.now();
+  if (Date.now() - lastChartTime < 1500) return;
 
-  // Avoid adding duplicate points too frequently.
-  if (now - lastChartTime < 1500) return;
+  lastChartTime = Date.now();
 
-  lastChartTime = now;
-
-  const time = new Date().toLocaleTimeString();
-
-  chart.data.labels.push(time);
+  chart.data.labels.push(new Date().toLocaleTimeString());
 
   chart.data.datasets[0].data.push(temperature);
 
@@ -948,298 +778,326 @@ function updateChart() {
 
     chart.data.labels.shift();
 
-    chart.data.datasets.forEach(dataset => {
-      dataset.data.shift();
-    });
+    chart.data.datasets.forEach(d => d.data.shift());
 
   }
 
   chart.update("none");
-
 }
 
-/* =====================================
-        FIREBASE CONNECTION LISTENERS
-===================================== */
+/* ==================================
+       SENSOR DATA LISTENERS
+================================== */
 
-function connectFirebaseListeners() {
-
-  $("authStatus").textContent = "AUTHENTICATED";
-
-  $("connection").textContent = "CONNECTING";
+function connectListeners() {
 
   /* TEMPERATURE */
 
-  onValue(
-    ref(db, "SensorData/Temperature"),
+  onValue(ref(db, "SensorData/Temperature"), snapshot => {
 
-    snapshot => {
+    const value = snapshot.val();
 
-      const value = snapshot.val();
+    if (typeof value !== "number" || !Number.isFinite(value)) return;
 
-      if (typeof value === "number" && Number.isFinite(value)) {
+    temperature = value;
 
-        temperature = value;
+    lastSensorReceived = Date.now();
 
-        lastSensorReceived = Date.now();
+    $("temperature").textContent = value.toFixed(1) + " °C";
 
-        $("temperature").textContent =
-          temperature.toFixed(1) + " °C";
+    updateChart();
+    updateAI();
+    updateHealth();
 
-        updateChart();
-
-        updateAI();
-
-        updateHealth();
-
-      }
-
-    },
-
-    error => console.error("Temperature error:", error)
-
-  );
+  }, error => console.error("Temperature:", error));
 
   /* HUMIDITY */
 
-  onValue(
-    ref(db, "SensorData/Humidity"),
+  onValue(ref(db, "SensorData/Humidity"), snapshot => {
 
-    snapshot => {
+    const value = snapshot.val();
 
-      const value = snapshot.val();
+    if (typeof value !== "number" || !Number.isFinite(value)) return;
 
-      if (typeof value === "number" && Number.isFinite(value)) {
+    humidity = value;
 
-        humidity = value;
+    lastSensorReceived = Date.now();
 
-        lastSensorReceived = Date.now();
+    $("humidity").textContent = value.toFixed(0) + " %";
 
-        $("humidity").textContent =
-          humidity.toFixed(0) + " %";
+    updateChart();
+    updateAI();
+    updateHealth();
 
-        updateChart();
-
-        updateAI();
-
-        updateHealth();
-
-      }
-
-    },
-
-    error => console.error("Humidity error:", error)
-
-  );
+  }, error => console.error("Humidity:", error));
 
   /* UPDATED TIME */
 
-  onValue(
-    ref(db, "SensorData/UpdatedAt"),
+  onValue(ref(db, "SensorData/UpdatedAt"), snapshot => {
 
-    snapshot => {
+    $("updatedAt").textContent = snapshot.val() || "No update";
 
-      $("updatedAt").textContent =
-        snapshot.val() || "No update";
+  });
 
-    },
+  /* HV STATUS */
 
-    error => console.error("Timestamp error:", error)
+  onValue(ref(db, "SystemStatus/HV_Status"), snapshot => {
 
-  );
+    hv = snapshot.val() || "UNKNOWN";
 
-  /* HIGH VOLTAGE STATUS */
+    if (hv === "NORMAL" || hv === "FAULT") {
+      setStatus("hvStatus", hv, "NORMAL");
+    } else {
+      setWaiting("hvStatus", hv);
+    }
 
-  onValue(
-    ref(db, "SystemStatus/HV_Status"),
+    $("alertBox").classList.toggle("show", hv === "FAULT");
 
-    snapshot => {
+    updateAI();
+    updateHealth();
 
-      hv = snapshot.val() || "UNKNOWN";
+  });
 
-      if (hv === "NORMAL" || hv === "FAULT") {
+  /* RELAY */
 
-        setStatus("hvStatus", hv, "NORMAL");
+  onValue(ref(db, "SystemStatus/Relay"), snapshot => {
 
-      } else {
+    relay = snapshot.val() || "UNKNOWN";
 
-        setWaiting("hvStatus", hv);
+    if (relay === "NORMAL" || relay === "TRIPPED") {
+      setStatus("relayStatus", relay, "NORMAL");
+    } else {
+      setWaiting("relayStatus", relay);
+    }
 
-      }
+    updateAI();
+    updateHealth();
 
-      $("alertBox").classList.toggle(
-        "show",
-        hv === "FAULT"
+  });
+
+  /* WIFI */
+
+  onValue(ref(db, "SystemStatus/WiFi_Status"), snapshot => {
+
+    wifi = snapshot.val() || "UNKNOWN";
+
+    if (wifi === "CONNECTED" || wifi === "DISCONNECTED") {
+      setStatus("wifiStatus", wifi, "CONNECTED");
+    } else {
+      setWaiting("wifiStatus", wifi);
+    }
+
+    updateAI();
+    updateHealth();
+
+  });
+
+  /* ==================================
+             COMPLETE FAULT HISTORY
+  ================================== */
+
+  onValue(ref(db, "FaultLogs"), snapshot => {
+
+    const data = snapshot.val();
+
+    const table = $("faultTable");
+
+    table.innerHTML = "";
+
+    if (!data) {
+
+      allFaultRecords = [];
+
+      $("faultCount").textContent = "0";
+
+      $("recordCount").textContent = "Total Records: 0";
+
+      table.innerHTML =
+        '<tr><td colspan="11" class="empty">No fault records found</td></tr>';
+
+      return;
+    }
+
+    const records = Object.entries(data)
+
+      .filter(([key, value]) =>
+        /^fault_\d+$/.test(key) &&
+        value &&
+        typeof value === "object"
+      )
+
+      .sort((a, b) =>
+        Number(b[0].replace("fault_", "")) -
+        Number(a[0].replace("fault_", ""))
       );
 
-      updateAI();
+    allFaultRecords = records.map(([key, fault]) => ({
 
-      updateHealth();
+      id: fault.faultID ?? key,
 
-    },
+      date: fault.date ?? "--",
 
-    error => console.error("HV status error:", error)
+      time: fault.time ?? fault.timestamp ?? "--",
 
-  );
+      temperature: fault.temperature ?? "--",
 
-  /* RELAY STATUS */
+      humidity: fault.humidity ?? "--",
 
-  onValue(
-    ref(db, "SystemStatus/Relay"),
+      reason: fault.reason ?? "--",
 
-    snapshot => {
+      hvStatus: fault.hvStatus ?? "--",
 
-      relay = snapshot.val() || "UNKNOWN";
+      relayStatus: fault.relayStatus ?? fault.status ?? "--",
 
-      if (relay === "NORMAL" || relay === "TRIPPED") {
+      wifiStatus: fault.wifiStatus ?? "--",
 
-        setStatus("relayStatus", relay, "NORMAL");
+      status: fault.status ?? "--",
 
-      } else {
+      uptime: fault.uptime ?? "--"
 
-        setWaiting("relayStatus", relay);
+    }));
 
-      }
+    $("faultCount").textContent =
+      data.totalFaults ?? records.length;
 
-      updateAI();
+    renderFaultTable();
 
-      updateHealth();
-
-    },
-
-    error => console.error("Relay error:", error)
-
-  );
-
-  /* WIFI STATUS */
-
-  onValue(
-    ref(db, "SystemStatus/WiFi_Status"),
-
-    snapshot => {
-
-      wifi = snapshot.val() || "UNKNOWN";
-
-      if (wifi === "CONNECTED" || wifi === "DISCONNECTED") {
-
-        setStatus("wifiStatus", wifi, "CONNECTED");
-
-      } else {
-
-        setWaiting("wifiStatus", wifi);
-
-      }
-
-      updateAI();
-
-      updateHealth();
-
-    },
-
-    error => console.error("WiFi status error:", error)
-
-  );
-
-  /* FAULT HISTORY */
-
-  onValue(
-    ref(db, "FaultLogs"),
-
-    snapshot => {
-
-      const data = snapshot.val();
-
-      const table = $("faultTable");
-
-      table.innerHTML = "";
-
-      if (!data) {
-
-        $("faultCount").textContent = "0";
-
-        table.innerHTML =
-          '<tr><td colspan="6" class="empty">No fault records found</td></tr>';
-
-        return;
-
-      }
-
-      $("faultCount").textContent =
-        data.totalFaults ?? 0;
-
-      const records = Object.entries(data)
-
-        .filter(([key, value]) =>
-
-          /^fault_\\d+$/.test(key) &&
-          value &&
-          typeof value === "object"
-
-        )
-
-        .sort((a, b) =>
-
-          Number(b[0].replace("fault_", "")) -
-          Number(a[0].replace("fault_", ""))
-
-        );
-
-      if (records.length === 0) {
-
-        table.innerHTML =
-          '<tr><td colspan="6" class="empty">No fault records found</td></tr>';
-
-        return;
-
-      }
-
-      records.forEach(([id, fault]) => {
-
-        const row = document.createElement("tr");
-
-        const values = [
-
-          id,
-
-          fault.time || "--",
-
-          fault.reason || "--",
-
-          fault.temperature != null
-            ? fault.temperature + " °C" : "--",
-
-          fault.humidity != null
-            ? fault.humidity + " %" : "--",
-
-          fault.status || "--"
-
-        ];
-
-        values.forEach(value => {
-
-          const cell = document.createElement("td");
-
-          cell.textContent = String(value);
-
-          row.appendChild(cell);
-
-        });
-
-        table.appendChild(row);
-
-      });
-
-    },
-
-    error => console.error("Fault log error:", error)
-
-  );
+  }, error => console.error("Fault history:", error));
 
 }
 
-/* =====================================
-           FIREBASE AUTHENTICATION
-===================================== */
+/* ==================================
+          SEARCH & TABLE DISPLAY
+================================== */
+
+function renderFaultTable() {
+
+  const table = $("faultTable");
+
+  const query = $("faultSearch").value.trim().toLowerCase();
+
+  const filtered = allFaultRecords.filter(fault =>
+    Object.values(fault).some(value =>
+      String(value).toLowerCase().includes(query)
+    )
+  );
+
+  $("recordCount").textContent =
+    "Showing " + filtered.length +
+    " of " + allFaultRecords.length + " Records";
+
+  table.innerHTML = "";
+
+  if (filtered.length === 0) {
+
+    table.innerHTML =
+      '<tr><td colspan="11" class="empty">No matching fault records</td></tr>';
+
+    return;
+  }
+
+  filtered.forEach(fault => {
+
+    const row = document.createElement("tr");
+
+    const values = [
+
+      fault.id,
+      fault.date,
+      fault.time,
+      fault.temperature === "--" ? "--" : fault.temperature + " °C",
+      fault.humidity === "--" ? "--" : fault.humidity + " %",
+      fault.reason,
+      fault.hvStatus,
+      fault.relayStatus,
+      fault.wifiStatus,
+      fault.status,
+      fault.uptime === "--" ? "--" : fault.uptime + " ms"
+
+    ];
+
+    values.forEach(value => {
+
+      const cell = document.createElement("td");
+
+      cell.textContent = String(value);
+
+      row.appendChild(cell);
+
+    });
+
+    table.appendChild(row);
+
+  });
+
+}
+
+$("faultSearch").addEventListener("input", renderFaultTable);
+
+/* ==================================
+            CSV EXPORT
+================================== */
+
+$("exportCSV").addEventListener("click", () => {
+
+  if (allFaultRecords.length === 0) {
+
+    alert("No fault records available!");
+
+    return;
+  }
+
+  const headers = [
+    "Fault ID",
+    "Date",
+    "Time",
+    "Temperature",
+    "Humidity",
+    "Reason",
+    "HV Status",
+    "Relay Status",
+    "WiFi Status",
+    "Status",
+    "Uptime"
+  ];
+
+  const keys = Object.keys(allFaultRecords[0]);
+
+  const escapeCSV = value =>
+    '"' + String(value).replace(/"/g, '""') + '"';
+
+  const csv = [
+
+    headers.map(escapeCSV).join(","),
+
+    ...allFaultRecords.map(record =>
+      keys.map(key => escapeCSV(record[key])).join(",")
+    )
+
+  ].join("\r\n");
+
+  const blob = new Blob(
+    ["\uFEFF" + csv],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+
+  link.download = "NEURO_HV_Fault_History.csv";
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+});
+
+/* ==================================
+          FIREBASE AUTHENTICATION
+================================== */
 
 async function startDashboard() {
 
@@ -1249,22 +1107,22 @@ async function startDashboard() {
 
     await signInAnonymously(auth);
 
+    $("authStatus").textContent = "AUTHENTICATED";
+
     console.log("Firebase Authentication Successful");
 
-    connectFirebaseListeners();
+    connectListeners();
 
-  }
+  } catch (error) {
 
-  catch (error) {
-
-    console.error("Firebase Connection Error:", error);
+    console.error("Firebase Error:", error);
 
     $("authStatus").textContent = "FAILED";
 
-    $("connection").textContent = "CONNECTION ERROR";
+    $("connection").textContent = "ERROR";
 
     $("aiMessage").textContent =
-      "Firebase authentication failed. Check Anonymous Authentication, authorized domains and database rules.";
+      "Authentication failed. Check Firebase settings and authorized domains.";
 
     $("aiStatus").textContent = "CONNECTION ERROR";
 
@@ -1272,14 +1130,13 @@ async function startDashboard() {
 
 }
 
-/* =====================================
-               CLOCK
-===================================== */
+/* ==================================
+                 CLOCK
+================================== */
 
 function updateClock() {
 
-  $("clock").textContent =
-    new Date().toLocaleTimeString();
+  $("clock").textContent = new Date().toLocaleTimeString();
 
 }
 
