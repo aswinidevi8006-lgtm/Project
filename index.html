@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Lightning Detection & Isolation</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Chart.js for realtime graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #0b0f1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .dashboard {
+      max-width: 1300px;
+      width: 100%;
+      background: #121826;
+      border-radius: 2.5rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 255, 255, 0.1);
+      border: 1px solid #2a3442;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .title h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #eef5ff;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title h1 i {
+      color: #3ccfcf;
+      font-size: 2rem;
+      filter: drop-shadow(0 0 10px #3ccfcf88);
+    }
+
+    .title p {
+      color: #8f9eb5;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #1a2332;
+      padding: 0.7rem 1.5rem;
+      border-radius: 3rem;
+      border: 1px solid #2d3b4e;
+    }
+
+    .wifi-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #b0c4de;
+    }
+
+    .wifi-badge i {
+      color: #2ecc71;
+    }
+
+    .system-state {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1f2a38;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-left: 4px solid;
+    }
+
+    .system-state.normal {
+      border-left-color: #2ecc71;
+      color: #c8f7d2;
+    }
+
+    .system-state.tripped {
+      border-left-color: #e74c3c;
+      color: #ffc4bc;
+    }
+
+    /* grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* cards */
+    .card {
+      background: #1a2332;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      border: 1px solid #2d3b4e;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8f9eb5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-header h3 i {
+      color: #3ccfcf;
+      font-size: 1.2rem;
+    }
+
+    /* sensor values */
+    .sensor-pair {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin: 0.8rem 0;
+    }
+
+    .sensor-item {
+      text-align: center;
+    }
+
+    .sensor-value {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #f0f6ff;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .sensor-unit {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #8f9eb5;
+      margin-left: 4px;
+    }
+
+    .sensor-label {
+      font-size: 0.9rem;
+      color: #7e8ea8;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .sensor-label i {
+      font-size: 0.9rem;
+    }
+
+    .last-updated {
+      text-align: right;
+      font-size: 0.75rem;
+      color: #5a6c84;
+      margin-top: 0.8rem;
+      border-top: 1px dashed #2d3b4e;
+      padding-top: 0.8rem;
+    }
+
+    /* fault count and relay */
+    .fault-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #141d2b;
+      padding: 1rem 1.2rem;
+      border-radius: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .fault-count {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fault-count i {
+      font-size: 1.8rem;
+      color: #f39c12;
+    }
+
+    .fault-count span {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f0f6ff;
+    }
+
+    .relay-state {
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      background: #1e2b3a;
+      color: #a0b8d0;
+      border: 1px solid #33495f;
+    }
+
+    .relay-state.trip {
+      background: #4a1e1e;
+      border-color: #e74c3c;
+      color: #ff7b6b;
+    }
+
+    /* fault log list */
+    .fault-list {
+      list-style: none;
+      margin-top: 0.4rem;
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .fault-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #141d2b;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.85rem;
+      border-left: 4px solid #e74c3c;
+    }
+
+    .fault-list li .time {
+      color: #a0b8d0;
+      font-family: monospace;
+    }
+
+    .fault-list li .reason {
+      color: #ffb4a2;
+      font-weight: 500;
+    }
+
+    .fault-list li .status {
+      color: #f1c40f;
+      font-weight: 600;
+      font-size: 0.75rem;
+      background: #2c2a1e;
+      padding: 3px 8px;
+      border-radius: 1rem;
+    }
+
+    /* chart */
+    .chart-container {
+      position: relative;
+      height: 160px;
+      margin-top: 0.8rem;
+    }
+
+    /* bottom section */
+    .bottom-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #1f2e40;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 3rem;
+      color: #d0e2f5;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: default;
+      border: 1px solid #31485f;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px #00000033;
+    }
+
+    .btn i {
+      color: #3ccfcf;
+    }
+
+    .btn.reset {
+      background: #1e3a3a;
+      border-color: #2e8b8b;
+    }
+
+    .btn.reset i {
+      color: #5fd9d9;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.highlight {
+      background: #2c3e4e;
+      border-color: #e74c3c;
+      color: #ffb4a2;
+    }
+
+    /* responsive */
+    @media (max-width: 1000px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .bottom-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .dashboard {
+        padding: 1.2rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    /* custom scroll */
+    .fault-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .fault-list::-webkit-scrollbar-track {
+      background: #0e141f;
+      border-radius: 10px;
+    }
+
+    .fault-list::-webkit-scrollbar-thumb {
+      background: #2e4057;
+      border-radius: 10px;
+    }
+
+    .blink {
+      animation: blinkWarning 1s infinite;
+    }
+
+    @keyframes blinkWarning {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    .text-glow {
+      text-shadow: 0 0 8px #3ccfcf55;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Header -->
+    <div class="header">
+      <div class="title">
+        <h1>
+          <i class="fas fa-bolt"></i> AI Lightning Detection
+          <span style="font-size:0.9rem; font-weight:300; color:#5a7a9a; margin-left:8px;">& Isolation</span>
+        </h1>
+        <p><i class="fas fa-microchip"></i> ESP32 · HV Safety System · Real-time telemetry</p>
+      </div>
+      <div class="status-badge">
+        <div class="wifi-badge">
+          <i class="fas fa-wifi"></i> <span id="wifiLabel">Connected</span>
+        </div>
+        <div id="systemStateBadge" class="system-state normal">
+          <i class="fas fa-check-circle"></i> <span id="systemStateText">NORMAL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid">
+      <!-- Card 1: Sensors -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-thermometer-half"></i> Environment</h3>
+          <i class="fas fa-sync-alt" style="color:#4d6a8a; font-size:0.9rem;"></i>
+        </div>
+        <div class="sensor-pair">
+          <div class="sensor-item">
+            <div class="sensor-value" id="tempValue">26.4</div>
+            <div class="sensor-label"><i class="fas fa-temperature-low"></i> Temperature <span style="color:#5a7a9a;">°C</span></div>
+          </div>
+          <div class="sensor-item">
+            <div class="sensor-value" id="humidityValue">58</div>
+            <div class="sensor-label"><i class="fas fa-tint"></i> Humidity <span style="color:#5a7a9a;">%</span></div>
+          </div>
+        </div>
+        <div class="last-updated">
+          <i class="far fa-clock"></i> Last update: <span id="lastUpdateSpan">--:--:--</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Fault counter & Relay -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-exclamation-triangle"></i> Protection</h3>
+        </div>
+        <div class="fault-row">
+          <div class="fault-count">
+            <i class="fas fa-bolt"></i>
+            <span id="faultCount">0</span>
+          </div>
+          <div id="relayStateBadge" class="relay-state">RELAY: NORMAL</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size:0.85rem; color:#8f9eb5; padding:0 6px;">
+          <span><i class="fas fa-microchip"></i> HV Status</span>
+          <span id="hvStatus" style="color:#2ecc71; font-weight:600;">NORMAL</span>
+        </div>
+        <div style="margin-top: 1rem; background:#0f1621; border-radius:1rem; padding:0.6rem 1rem; font-size:0.8rem; color:#a0b8d0;">
+          <i class="fas fa-shield-alt" style="color:#3ccfcf;"></i> AI detection: active · Isolation ready
+        </div>
+      </div>
+
+      <!-- Card 3: Fault Logs (real-time) -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-history"></i> Fault log</h3>
+          <span style="font-size:0.7rem; background:#2a3c50; padding:2px 8px; border-radius:20px;">live</span>
+        </div>
+        <ul class="fault-list" id="faultList">
+          <!-- dynamically updated via JS -->
+          <li><span class="time">--:--:--</span><span class="reason">No faults yet</span><span class="status">—</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chart + bottom controls -->
+    <div class="bottom-panel">
+      <div class="card" style="padding:1rem 1.2rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <h3 style="font-size:0.9rem; text-transform:uppercase; color:#8f9eb5; letter-spacing:1px;"><i class="fas fa-chart-line"></i> Temperature trend</h3>
+          <span style="font-size:0.7rem; color:#4d6a8a;"><i class="fas fa-circle" style="color:#3ccfcf; font-size:0.5rem;"></i> last 8 samples</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="tempChart"></canvas>
+        </div>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
+        <div class="controls" style="justify-content:center;">
+          <div class="btn"><i class="fas fa-microchip"></i> ESP32</div>
+          <div class="btn"><i class="fas fa-cloud-upload-alt"></i> Firebase</div>
+          <div class="btn reset"><i class="fas fa-undo-alt"></i> Reset (manual)</div>
+        </div>
+        <div style="margin-top:1.2rem; display:flex; justify-content:space-around; font-size:0.8rem; color:#5a7a9a;">
+          <span><i class="fas fa-clock"></i> NTP sync: <span id="ntpStatus">synced</span></span>
+          <span><i class="fas fa-database"></i> Database: RTDB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- Simulated realtime data (matches ESP32 logic) ----------
+      // These variables simulate the state coming from the hardware.
+      // In a real deployment, use Firebase Realtime Database or WebSocket.
+
+      // initial values (similar to your setup)
+      let temperature = 26.4;
+      let humidity = 58;
+      let faultCount = 0;
+      let systemTripped = false;
+      let faultLogs = []; // { time, reason, status, temperature, humidity }
+      let lastUpdateTime = new Date();
+
+      // history for chart (max 8 points)
+      let tempHistory = [26.4, 26.2, 26.8, 27.1, 26.9, 27.3, 27.0, 26.6];
+
+      // dom elements
+      const tempValueEl = document.getElementById('tempValue');
+      const humidityValueEl = document.getElementById('humidityValue');
+      const lastUpdateSpan = document.getElementById('lastUpdateSpan');
+      const faultCountEl = document.getElementById('faultCount');
+      const relayStateBadge = document.getElementById('relayStateBadge');
+      const systemStateBadge = document.getElementById('systemStateBadge');
+      const systemStateText = document.getElementById('systemStateText');
+      const hvStatus = document.getElementById('hvStatus');
+      const faultListEl = document.getElementById('faultList');
+      const wifiLabel = document.getElementById('wifiLabel');
+      const ntpStatus = document.getElementById('ntpStatus');
+
+      // chart instance
+      let tempChart;
+
+      // helper to format time hh:mm:ss
+      function formatTime(date) {
+        return date.toTimeString().slice(0, 8);
+      }
+
+      // update UI from simulated state
+      function updateUI() {
+        // sensors
+        tempValueEl.textContent = temperature.toFixed(1);
+        humidityValueEl.textContent = Math.round(humidity);
+        lastUpdateSpan.textContent = formatTime(lastUpdateTime);
+
+        // fault count
+        faultCountEl.textContent = faultCount;
+
+        // system state
+        if (systemTripped) {
+          systemStateBadge.className = 'system-state tripped';
+          systemStateText.textContent = 'TRIPPED';
+          relayStateBadge.textContent = 'RELAY: TRIPPED';
+          relayStateBadge.className = 'relay-state trip';
+          hvStatus.textContent = 'FAULT';
+          hvStatus.style.color = '#e74c3c';
+        } else {
+          systemStateBadge.className = 'system-state normal';
+          systemStateText.textContent = 'NORMAL';
+          relayStateBadge.textContent = 'RELAY: NORMAL';
+          relayStateBadge.className = 'relay-state';
+          hvStatus.textContent = 'NORMAL';
+          hvStatus.style.color = '#2ecc71';
+        }
+
+        // wifi always connected (simulated)
+        wifiLabel.textContent = 'Connected';
+        ntpStatus.textContent = 'synced';
+
+        // fault log list
+        renderFaultList();
+
+        // update chart
+        updateChart();
+      }
+
+      // render fault logs (latest first)
+      function renderFaultList() {
+        if (faultLogs.length === 0) {
+          faultListEl.innerHTML = `<li><span class="time">--:--:--</span><span class="reason">No faults yet</span><span class="status">—</span></li>`;
+          return;
+        }
+        const reversed = [...faultLogs].reverse().slice(0, 5); // show latest 5
+        faultListEl.innerHTML = reversed.map(f => {
+          const timeStr = f.time ? f.time.split(' ')[1] || f.time : '--:--:--';
+          return `<li>
+            <span class="time">${timeStr}</span>
+            <span class="reason">${f.reason || 'HV Pulse'}</span>
+            <span class="status">${f.status || 'Tripped'}</span>
+          </li>`;
+        }).join('');
+      }
+
+      // chart setup
+      function initChart() {
+        const ctx = document.getElementById('tempChart').getContext('2d');
+        // gradient
+        const gradient = ctx.createLinearGradient(0, 0, 0, 160);
+        gradient.addColorStop(0, '#3ccfcf30');
+        gradient.addColorStop(1, '#3ccfcf00');
+
+        tempChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: tempHistory.map((_, i) => `T${i+1}`),
+            datasets: [{
+              label: 'Temperature °C',
+              data: tempHistory,
+              borderColor: '#3ccfcf',
+              backgroundColor: gradient,
+              borderWidth: 2.5,
+              pointBackgroundColor: '#3ccfcf',
+              pointBorderColor: '#0b0f1a',
+              pointRadius: 3,
+              pointHoverRadius: 5,
+              tension: 0.2,
+              fill: true,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { backgroundColor: '#1a2332', borderColor: '#2d3b4e', titleColor: '#eef5ff' }
+            },
+            scales: {
+              x: { grid: { color: '#1f2a38' }, ticks: { color: '#6f7f98', font: { size: 9 } } },
+              y: { grid: { color: '#1f2a38' }, ticks: { color: '#6f7f98', font: { size: 9 } }, beginAtZero: false, min: 15, max: 40 }
+            }
+          }
+        });
+      }
+
+      function updateChart() {
+        if (!tempChart) return;
+        // shift the data (simulate new reading)
+        tempHistory.push(temperature);
+        if (tempHistory.length > 8) tempHistory.shift();
+        tempChart.data.datasets[0].data = tempHistory;
+        tempChart.update();
+      }
+
+      // ---------- simulate new sensor reading every 3 seconds ----------
+      function simulateSensorReading() {
+        // random walk for temperature & humidity
+        temperature += (Math.random() - 0.5) * 0.6;
+        temperature = Math.min(35, Math.max(18, temperature));
+        humidity += (Math.random() - 0.5) * 2.5;
+        humidity = Math.min(90, Math.max(30, humidity));
+
+        lastUpdateTime = new Date();
+
+        // if tripped, we still update sensors but system remains tripped
+        // no automatic reset (as per ESP32 code)
+        updateUI();
+      }
+
+      // ---------- simulate HV fault detection (random, like lightning) ----------
+      function simulateHVFault() {
+        if (systemTripped) return; // already tripped, no new fault log
+
+        // trigger fault
+        faultCount++;
+        systemTripped = true;
+
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('en-GB', { hour12: false }) + ' ' + now.toLocaleDateString('en-GB');
+
+        // add to fault log
+        faultLogs.push({
+          time: timeStr,
+          reason: 'AI Lightning Detection',
+          status: 'Relay Tripped',
+          temperature: temperature,
+          humidity: humidity
+        });
+
+        // keep logs reasonable
+        if (faultLogs.length > 20) faultLogs.shift();
+
+        // update UI
+        updateUI();
+
+        // also flash system state
+        systemStateBadge.classList.add('blink');
+        setTimeout(() => systemStateBadge.classList.remove('blink'), 2000);
+      }
+
+      // ---------- reset (manual, like button, but not from hardware – just for demo) ----------
+      function manualReset() {
+        if (!systemTripped) return; // nothing to reset
+        systemTripped = false;
+        // note: faultCount and logs remain (as per real system)
+        updateUI();
+      }
+
+      // ---------- setup event for reset button (demo only) ----------
+      function bindResetButton() {
+        const resetBtn = document.querySelector('.btn.reset');
+        if (resetBtn) {
+          resetBtn.style.cursor = 'pointer';
+          resetBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            manualReset();
+          });
+        }
+      }
+
+      // ---------- simulate random lightning events (every 12–20 sec) ----------
+      function scheduleRandomFault() {
+        const delay = Math.floor(Math.random() * 8000) + 12000; // 12-20 sec
+        setTimeout(() => {
+          // 60% chance to trigger a fault if not tripped (to make demo lively)
+          if (!systemTripped && Math.random() < 0.7) {
+            simulateHVFault();
+          }
+          scheduleRandomFault();
+        }, delay);
+      }
+
+      // ---------- initial render ----------
+      function init() {
+        // fill some fault logs for demo (optional)
+        // (we start empty, but after a few seconds faults will appear)
+        // ensure some initial data
+        faultLogs = [];
+        systemTripped = false;
+        faultCount = 0;
+
+        // temperature/humidity initial
+        temperature = 26.4;
+        humidity = 58;
+
+        // chart init
+        initChart();
+
+        // update UI once
+        updateUI();
+
+        // start simulation loops
+        setInterval(simulateSensorReading, 3000);  // every 3s new DHT reading
+        // random lightning events
+        setTimeout(() => {
+          // force a first fault after 8 seconds to show the tripped state early
+          if (!systemTripped) simulateHVFault();
+        }, 8000);
+
+        // then random faults
+        scheduleRandomFault();
+
+        // bind reset button
+        bindResetButton();
+      }
+
+      // run
+      init();
+
+      // Also update timestamp every second for lastUpdated (optional)
+      // but our simulateSensorReading already updates it every 3s.
+    })();
+  </script>
+</body>
+</html>
