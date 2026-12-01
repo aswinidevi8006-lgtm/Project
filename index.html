@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEURO HV | AI Safety Monitoring</title>
+
+<title>LIGHTNING GUARD AI | Lightning Detection & Isolation</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -18,14 +19,21 @@
   --cyan:#00e5ff;
   --green:#00e5a0;
   --red:#ff4268;
+  --yellow:#ffbf47;
   --text:#eaf4ff;
   --muted:#8296b1;
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 body {
-  background:radial-gradient(ellipse at 80% 0%,#102d4b,transparent 40%),var(--bg);
+  background:
+    radial-gradient(ellipse at 80% 0%,#102d4b,transparent 40%),
+    var(--bg);
   color:var(--text);
   font-family:Inter,sans-serif;
   min-height:100vh;
@@ -49,7 +57,10 @@ header {
   color:var(--cyan);
   letter-spacing:2px;
 }
-.logo span { color:white; }
+
+.logo span {
+  color:white;
+}
 
 .header-right {
   display:flex;
@@ -57,6 +68,16 @@ header {
   align-items:center;
   color:var(--muted);
   font-size:12px;
+}
+
+.dot {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+  margin-right:7px;
 }
 
 .container {
@@ -83,28 +104,23 @@ header {
 
 h1 {
   font-family:Orbitron,sans-serif;
-  font-size:clamp(22px,3vw,35px);
-  margin-bottom:10px;
+  font-size:clamp(21px,3vw,35px);
+  margin-bottom:12px;
 }
 
-.hero p,.muted { color:var(--muted); font-size:13px; }
+.hero p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
 
 .pill {
   background:#101e32;
   border:1px solid var(--line);
-  padding:12px 18px;
+  padding:13px 18px;
   border-radius:30px;
   font-size:12px;
-}
-
-.dot {
-  display:inline-block;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 12px var(--green);
-  margin-right:7px;
+  white-space:nowrap;
 }
 
 .section-title {
@@ -141,12 +157,16 @@ h1 {
 .card {
   transition:.25s;
 }
+
 .card:hover {
   border-color:var(--cyan);
   transform:translateY(-3px);
 }
 
-.icon { font-size:24px; margin-bottom:15px; }
+.icon {
+  font-size:25px;
+  margin-bottom:15px;
+}
 
 .card-label {
   font-size:11px;
@@ -156,7 +176,7 @@ h1 {
 
 .card-value {
   font-family:Orbitron,sans-serif;
-  font-size:26px;
+  font-size:25px;
   color:var(--cyan);
   overflow-wrap:anywhere;
 }
@@ -194,6 +214,12 @@ h1 {
   border:1px solid #8092a444;
 }
 
+.warning {
+  color:var(--yellow);
+  background:#ffbf4718;
+  border:1px solid #ffbf4744;
+}
+
 .main-grid {
   display:grid;
   grid-template-columns:1.4fr 1fr;
@@ -206,11 +232,15 @@ h1 {
   margin-bottom:20px;
 }
 
-.chart-area { height:260px; }
+.chart-area {
+  height:260px;
+}
 
 .ai-panel {
   border-color:#126a94;
-  background:radial-gradient(circle at 90% 10%,#007dff22,transparent 40%),#101b2e;
+  background:
+    radial-gradient(circle at 90% 10%,#007dff22,transparent 40%),
+    #101b2e;
 }
 
 .ai-heading {
@@ -220,8 +250,8 @@ h1 {
 }
 
 .ai-orb {
-  width:75px;
-  height:75px;
+  width:78px;
+  height:78px;
   border:2px solid var(--cyan);
   border-radius:50%;
   margin:25px auto;
@@ -233,7 +263,9 @@ h1 {
 }
 
 @keyframes glow {
-  to { box-shadow:0 0 40px #00e5ff99; }
+  to {
+    box-shadow:0 0 40px #00e5ff99;
+  }
 }
 
 .ai-message {
@@ -255,12 +287,16 @@ h1 {
   background:#ff426815;
   border:1px solid var(--red);
   color:#ff9aaa;
-  padding:16px;
+  padding:17px;
   border-radius:12px;
   margin-bottom:20px;
   font-size:13px;
+  line-height:1.7;
 }
-.alert.show { display:block; }
+
+.alert.show {
+  display:block;
+}
 
 .toolbar {
   display:flex;
@@ -291,14 +327,18 @@ button {
   font-weight:600;
 }
 
-button:hover { background:#00a6d6; }
+button:hover {
+  background:#00a6d6;
+}
 
-.table-wrap { overflow-x:auto; }
+.table-wrap {
+  overflow-x:auto;
+}
 
 table {
   width:100%;
   border-collapse:collapse;
-  min-width:850px;
+  min-width:1050px;
   font-size:12px;
 }
 
@@ -314,6 +354,7 @@ td {
   padding:14px;
   border-bottom:1px solid var(--line);
   color:#bdcce0;
+  white-space:nowrap;
 }
 
 .empty {
@@ -339,21 +380,48 @@ footer {
 }
 
 @media(max-width:950px) {
-  .grid { grid-template-columns:repeat(2,1fr); }
-  .main-grid { grid-template-columns:1fr; }
+  .grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+  .main-grid {
+    grid-template-columns:1fr;
+  }
 }
 
 @media(max-width:550px) {
-  header { padding:15px 4%; }
-  .logo { font-size:16px; }
-  .header-right { font-size:10px; gap:7px; }
-  .container { width:94%; }
-  .hero { flex-direction:column; align-items:flex-start; }
-  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
-  .card { padding:14px; }
-  .card-value { font-size:19px; }
-  .card-label { font-size:9px; }
-  .panel { padding:15px; }
+  header {
+    padding:15px 4%;
+  }
+  .logo {
+    font-size:16px;
+  }
+  .header-right {
+    font-size:10px;
+    gap:7px;
+  }
+  .container {
+    width:94%;
+  }
+  .hero {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+  .card {
+    padding:14px;
+  }
+  .card-value {
+    font-size:19px;
+  }
+  .card-label {
+    font-size:9px;
+  }
+  .panel {
+    padding:15px;
+  }
 }
 </style>
 </head>
@@ -361,181 +429,293 @@ footer {
 <body>
 
 <header>
-  <div class="logo">NEURO<span>HV</span></div>
+
+  <div class="logo">LIGHTNING<span>GUARD</span></div>
+
   <div class="header-right">
-    <span><i class="dot"></i><span id="connection">CONNECTING</span></span>
+    <span>
+      <i class="dot"></i>
+      <span id="connection">CONNECTING</span>
+    </span>
     <span id="clock">--:--:--</span>
   </div>
+
 </header>
 
 <main class="container">
 
-<section class="hero">
-  <div>
-    <div class="eyebrow">INTELLIGENT INDUSTRIAL MONITORING</div>
-    <h1>AI SAFETY CONTROL CENTER</h1>
-    <p>High Voltage Detection & Environmental Intelligence</p>
-  </div>
-  <div class="pill"><i class="dot"></i>ESP32 + FIREBASE</div>
-</section>
+  <!-- PROJECT TITLE -->
 
-<div class="alert" id="alertBox">
-  ⚠ HIGH VOLTAGE FAULT REPORTED! Inspect the electrical equipment.
-</div>
+  <section class="hero">
 
-<div class="section-title">LIVE SENSOR INTELLIGENCE</div>
+    <div>
+      <div class="eyebrow">SMART ELECTRICAL PROTECTION SYSTEM</div>
 
-<section class="grid">
+      <h1>LIGHTNING DETECTION & AUTOMATIC ISOLATION</h1>
 
-  <div class="card">
-    <div class="icon">🌡️</div>
-    <div class="card-label">TEMPERATURE</div>
-    <div class="card-value" id="temperature">-- °C</div>
-    <div class="card-note">DHT11 / LIVE</div>
-  </div>
-
-  <div class="card">
-    <div class="icon">💧</div>
-    <div class="card-label">HUMIDITY</div>
-    <div class="card-value" id="humidity">-- %</div>
-    <div class="card-note">DHT11 / LIVE</div>
-  </div>
-
-  <div class="card">
-    <div class="icon">⚡</div>
-    <div class="card-label">TOTAL HV FAULTS</div>
-    <div class="card-value" id="faultCount">0</div>
-    <div class="card-note">PERMANENT RECORDS</div>
-  </div>
-
-  <div class="card">
-    <div class="icon">📡</div>
-    <div class="card-label">ESP32 WIFI</div>
-    <span class="status waiting" id="wifiStatus">WAITING</span>
-    <div class="card-note">NETWORK STATUS</div>
-  </div>
-
-</section>
-
-<div class="section-title">POWER SYSTEM STATUS</div>
-
-<section class="grid">
-
-  <div class="card">
-    <div class="card-label">HIGH VOLTAGE</div>
-    <span class="status waiting" id="hvStatus">WAITING</span>
-  </div>
-
-  <div class="card">
-    <div class="card-label">RELAY CONTROL</div>
-    <span class="status waiting" id="relayStatus">WAITING</span>
-  </div>
-
-  <div class="card">
-    <div class="card-label">SENSOR CONNECTION</div>
-    <span class="status waiting" id="sensorStatus">WAITING</span>
-  </div>
-
-  <div class="card">
-    <div class="card-label">SYSTEM HEALTH</div>
-    <span class="status waiting" id="healthStatus">WAITING</span>
-  </div>
-
-</section>
-
-<div class="section-title">AI ANALYTICS & SYSTEM INTELLIGENCE</div>
-
-<section class="main-grid">
-
-  <div class="panel">
-    <div class="panel-heading">LIVE ENVIRONMENTAL ANALYTICS</div>
-    <div class="chart-area">
-      <canvas id="sensorChart"></canvas>
+      <p>
+        Real-Time Lightning Event Monitoring and Intelligent
+        Electrical Isolation System
+        <br>
+        ESP32 • DHT11 • Relay Protection • Firebase IoT
+      </p>
     </div>
-  </div>
 
-  <div class="panel ai-panel">
-    <div class="ai-heading">✦ AI SYSTEM ANALYST</div>
-    <div class="ai-orb">✧</div>
-    <div class="ai-message" id="aiMessage">
-      Waiting for ESP32 sensor information...
+    <div class="pill">
+      <i class="dot"></i> ESP32 + FIREBASE
     </div>
-    <div class="ai-status" id="aiStatus">INITIALIZING</div>
+
+  </section>
+
+  <!-- FAULT ALERT -->
+
+  <div class="alert" id="alertBox">
+    ⚠ LIGHTNING / HIGH-VOLTAGE EVENT REPORTED!
+    <br>
+    Electrical isolation status requires immediate verification.
   </div>
 
-</section>
+  <!-- LIVE MONITORING -->
 
-<div class="section-title">COMPLETE FAULT MANAGEMENT DATABASE</div>
-
-<section class="panel">
-
-  <div class="panel-heading">PERMANENT FAULT EVENT HISTORY</div>
-
-  <div class="toolbar">
-
-    <input
-      id="faultSearch"
-      type="search"
-      placeholder="Search fault ID, date, reason or status..."
-    >
-
-    <button id="exportCSV">↓ Export CSV</button>
-
+  <div class="section-title">
+    LIVE ENVIRONMENTAL MONITORING
   </div>
 
-  <p class="card-note" id="recordCount" style="margin-bottom:15px">
-    Total Records: 0
-  </p>
+  <section class="grid">
 
-  <div class="table-wrap">
+    <div class="card">
+      <div class="icon">🌡️</div>
+      <div class="card-label">AMBIENT TEMPERATURE</div>
+      <div class="card-value" id="temperature">-- °C</div>
+      <div class="card-note">DHT11 SENSOR / LIVE</div>
+    </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>FAULT ID</th>
-          <th>DATE</th>
-          <th>TIME</th>
-          <th>TEMP</th>
-          <th>HUMIDITY</th>
-          <th>REASON</th>
-          <th>HV STATUS</th>
-          <th>RELAY</th>
-          <th>WIFI</th>
-          <th>STATUS</th>
-          <th>UPTIME</th>
-        </tr>
-      </thead>
+    <div class="card">
+      <div class="icon">💧</div>
+      <div class="card-label">RELATIVE HUMIDITY</div>
+      <div class="card-value" id="humidity">-- %</div>
+      <div class="card-note">DHT11 SENSOR / LIVE</div>
+    </div>
 
-      <tbody id="faultTable">
-        <tr><td colspan="11" class="empty">Waiting for Firebase...</td></tr>
-      </tbody>
-    </table>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <div class="card-label">TOTAL LIGHTNING EVENTS</div>
+      <div class="card-value" id="faultCount">0</div>
+      <div class="card-note">PERMANENT EVENT RECORDS</div>
+    </div>
 
+    <div class="card">
+      <div class="icon">📡</div>
+      <div class="card-label">ESP32 NETWORK</div>
+      <span class="status waiting" id="wifiStatus">WAITING</span>
+      <div class="card-note">WIFI CONNECTION</div>
+    </div>
+
+  </section>
+
+  <!-- ISOLATION STATUS -->
+
+  <div class="section-title">
+    LIGHTNING DETECTION & ISOLATION STATUS
   </div>
 
-</section>
+  <section class="grid">
 
-<div class="section-title">SYSTEM INFORMATION</div>
+    <div class="card">
+      <div class="icon">⛈️</div>
+      <div class="card-label">LIGHTNING DETECTION</div>
+      <span class="status waiting" id="hvStatus">WAITING</span>
+      <div class="card-note">EVENT DETECTION STATUS</div>
+    </div>
 
-<section class="panel">
-  <div class="info-row">
-    Firebase Authentication: <strong id="authStatus">WAITING</strong><br>
-    Last Sensor Update: <strong id="updatedAt">Waiting...</strong><br>
-    Firebase Project: <strong>project-29b9f</strong><br>
-    Database: <strong>Realtime Database - Singapore</strong><br>
-    Data Source: <strong>ESP32 + DHT11</strong>
+    <div class="card">
+      <div class="icon">🔌</div>
+      <div class="card-label">AUTOMATIC ISOLATION</div>
+      <span class="status waiting" id="relayStatus">WAITING</span>
+      <div class="card-note">RELAY / ISOLATION STATUS</div>
+    </div>
+
+    <div class="card">
+      <div class="icon">🖥️</div>
+      <div class="card-label">SENSOR CONNECTION</div>
+      <span class="status waiting" id="sensorStatus">WAITING</span>
+      <div class="card-note">ESP32 SENSOR DATA</div>
+    </div>
+
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <div class="card-label">PROTECTION STATUS</div>
+      <span class="status waiting" id="healthStatus">WAITING</span>
+      <div class="card-note">SYSTEM MONITORING</div>
+    </div>
+
+  </section>
+
+  <!-- ANALYTICS -->
+
+  <div class="section-title">
+    SYSTEM ANALYTICS & INTELLIGENCE
   </div>
-</section>
+
+  <section class="main-grid">
+
+    <div class="panel">
+
+      <div class="panel-heading">
+        LIVE ENVIRONMENTAL ANALYTICS
+      </div>
+
+      <div class="chart-area">
+        <canvas id="sensorChart"></canvas>
+      </div>
+
+    </div>
+
+    <div class="panel ai-panel">
+
+      <div class="ai-heading">
+        ✦ INTELLIGENT SYSTEM ANALYST
+      </div>
+
+      <div class="ai-orb">⚡</div>
+
+      <div class="ai-message" id="aiMessage">
+        Initializing system monitoring.
+        Waiting for ESP32 sensor data.
+      </div>
+
+      <div class="ai-status" id="aiStatus">
+        SYSTEM INITIALIZING
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EVENT HISTORY -->
+
+  <div class="section-title">
+    COMPLETE LIGHTNING EVENT DATABASE
+  </div>
+
+  <section class="panel">
+
+    <div class="panel-heading">
+      PERMANENT LIGHTNING & ISOLATION EVENT HISTORY
+    </div>
+
+    <div class="toolbar">
+
+      <input
+        id="faultSearch"
+        type="search"
+        placeholder="Search event ID, date, reason or status..."
+      >
+
+      <button id="exportCSV">
+        ↓ Export Event Report
+      </button>
+
+    </div>
+
+    <p class="card-note" id="recordCount" style="margin-bottom:15px">
+      Showing 0 Records
+    </p>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>EVENT ID</th>
+            <th>DATE</th>
+            <th>TIME</th>
+            <th>TEMP</th>
+            <th>HUMIDITY</th>
+            <th>DETECTION REASON</th>
+            <th>LIGHTNING STATUS</th>
+            <th>ISOLATION STATUS</th>
+            <th>WIFI</th>
+            <th>EVENT RESULT</th>
+            <th>UPTIME</th>
+          </tr>
+        </thead>
+
+        <tbody id="faultTable">
+
+          <tr>
+            <td colspan="11" class="empty">
+              Waiting for Firebase event records...
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- SYSTEM INFORMATION -->
+
+  <div class="section-title">
+    SYSTEM INFORMATION
+  </div>
+
+  <section class="panel">
+
+    <div class="info-row">
+
+      Firebase Authentication:
+      <strong id="authStatus">WAITING</strong>
+      <br>
+
+      Last Sensor Update:
+      <strong id="updatedAt">Waiting...</strong>
+      <br>
+
+      Project:
+      <strong>Lightning Detection and Automatic Isolation System</strong>
+      <br>
+
+      Firebase Project ID:
+      <strong>project-29b9f</strong>
+      <br>
+
+      Database:
+      <strong>Realtime Database / Singapore</strong>
+      <br>
+
+      Hardware:
+      <strong>ESP32 + Lightning Detection Input + DHT11 + Relay</strong>
+
+    </div>
+
+  </section>
 
 </main>
 
 <footer>
-  NEURO HV | AI-INSPIRED INDUSTRIAL SAFETY MONITORING
+
+  LIGHTNING GUARD AI
+
   <br><br>
-  ESP32 • IOT • FIREBASE • REAL-TIME ANALYTICS
+
+  LIGHTNING DETECTION AND AUTOMATIC ISOLATION SYSTEM
+
+  <br><br>
+
+  ESP32 • IOT • FIREBASE • ELECTRICAL PROTECTION
+
 </footer>
 
 <script type="module">
+
+/* ====================================
+          FIREBASE IMPORTS
+==================================== */
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -553,29 +733,44 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-/* ==================================
+/* ====================================
           FIREBASE CONFIG
-================================== */
+==================================== */
 
 const firebaseConfig = {
+
   apiKey: "AIzaSyDToNXfzoj4xtY8otKYQoQN2-x6iBsNlR8",
+
   authDomain: "project-29b9f.firebaseapp.com",
-  databaseURL: "https://project-29b9f-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+  databaseURL:
+  "https://project-29b9f-default-rtdb.asia-southeast1.firebasedatabase.app",
+
   projectId: "project-29b9f",
+
   storageBucket: "project-29b9f.firebasestorage.app",
+
   messagingSenderId: "316581876124",
+
   appId: "1:316581876124:web:0d25f02049d7e06bf1f859"
+
 };
 
+/* ====================================
+          INITIALIZATION
+==================================== */
+
 const app = initializeApp(firebaseConfig);
+
 const db = getDatabase(app);
+
 const auth = getAuth(app);
 
 const $ = id => document.getElementById(id);
 
-/* ==================================
-          GLOBAL VARIABLES
-================================== */
+/* ====================================
+          VARIABLES
+==================================== */
 
 let temperature = null;
 let humidity = null;
@@ -586,11 +781,12 @@ let wifi = "UNKNOWN";
 
 let lastSensorReceived = 0;
 let lastChartTime = 0;
+
 let allFaultRecords = [];
 
-/* ==================================
-          STATUS FUNCTION
-================================== */
+/* ====================================
+          STATUS
+==================================== */
 
 function setStatus(id, value, normalValue) {
 
@@ -598,8 +794,10 @@ function setStatus(id, value, normalValue) {
 
   el.textContent = value || "UNKNOWN";
 
-  el.className = "status " +
+  el.className =
+    "status " +
     (value === normalValue ? "normal" : "fault");
+
 }
 
 function setWaiting(id, value) {
@@ -607,61 +805,98 @@ function setWaiting(id, value) {
   $(id).textContent = value;
 
   $(id).className = "status waiting";
+
 }
 
-/* ==================================
-          AI ANALYSIS
-================================== */
+/* ====================================
+          INTELLIGENT ANALYSIS
+==================================== */
 
 function updateAI() {
 
   if (temperature === null || humidity === null) {
 
     $("aiMessage").textContent =
-      "Waiting for valid sensor readings from ESP32.";
+      "Waiting for valid ESP32 environmental readings.";
 
     $("aiStatus").textContent = "SENSOR DATA PENDING";
 
     return;
+
   }
 
-  let messages = [];
+  const messages = [];
 
   if (hv === "FAULT") {
-    messages.push("CRITICAL: High voltage fault reported.");
+
+    messages.push(
+      "Lightning or high-voltage event reported by the detection system."
+    );
+
   }
 
   if (relay === "TRIPPED") {
-    messages.push("Relay is tripped. Inspection is required.");
+
+    messages.push(
+      "Automatic isolation relay is reported TRIPPED."
+    );
+
+  } else if (relay === "NORMAL") {
+
+    messages.push(
+      "Isolation relay is reported in its normal state."
+    );
+
   }
 
   if (temperature >= 70) {
-    messages.push("Critical temperature reading.");
+
+    messages.push(
+      "Critical temperature threshold reached."
+    );
+
   } else if (temperature >= 60) {
-    messages.push("Temperature warning threshold reached.");
+
+    messages.push(
+      "Temperature warning threshold reached."
+    );
+
   } else {
-    messages.push("Temperature is below the 60°C warning threshold.");
+
+    messages.push(
+      "Ambient temperature is below the configured warning threshold."
+    );
+
   }
 
   if (humidity >= 80) {
-    messages.push("High humidity advisory.");
+
+    messages.push(
+      "High humidity advisory."
+    );
+
   }
 
   if (wifi !== "CONNECTED") {
-    messages.push("ESP32 WiFi is not confirmed connected.");
+
+    messages.push(
+      "ESP32 network connection is not confirmed."
+    );
+
   }
 
   $("aiMessage").textContent = messages.join(" ");
 
   $("aiStatus").textContent =
     hv === "FAULT" || relay === "TRIPPED"
-      ? "FAULT CONDITION REPORTED"
+      ? "PROTECTION EVENT REPORTED"
       : "RULE-BASED ANALYSIS COMPLETE";
+
 }
 
-/* ==================================
-          HEALTH MONITORING
-================================== */
+/* ====================================
+          SYSTEM HEALTH
+==================================== */
 
 function updateHealth() {
 
@@ -670,9 +905,13 @@ function updateHealth() {
     Date.now() - lastSensorReceived < 20000;
 
   if (fresh) {
+
     setStatus("sensorStatus", "ONLINE", "ONLINE");
+
   } else {
+
     setWaiting("sensorStatus", "OFFLINE");
+
   }
 
   const healthy =
@@ -682,18 +921,23 @@ function updateHealth() {
     wifi === "CONNECTED";
 
   if (healthy) {
+
     setStatus("healthStatus", "NORMAL", "NORMAL");
+
   } else {
+
     setWaiting("healthStatus", "CHECK");
+
   }
 
   $("connection").textContent =
     fresh ? "LIVE DATA" : "WAITING";
+
 }
 
-/* ==================================
-          SENSOR CHART
-================================== */
+/* ====================================
+          ANALYTICS CHART
+==================================== */
 
 const chart = new Chart($("sensorChart"), {
 
@@ -730,12 +974,15 @@ const chart = new Chart($("sensorChart"), {
   options: {
 
     responsive: true,
+
     maintainAspectRatio: false,
 
     plugins: {
+
       legend: {
         labels: { color: "#c5d6e9" }
       }
+
     },
 
     scales: {
@@ -756,9 +1003,9 @@ const chart = new Chart($("sensorChart"), {
 
 });
 
-/* ==================================
+/* ====================================
           CHART UPDATE
-================================== */
+==================================== */
 
 function updateChart() {
 
@@ -768,7 +1015,9 @@ function updateChart() {
 
   lastChartTime = Date.now();
 
-  chart.data.labels.push(new Date().toLocaleTimeString());
+  chart.data.labels.push(
+    new Date().toLocaleTimeString()
+  );
 
   chart.data.datasets[0].data.push(temperature);
 
@@ -778,249 +1027,229 @@ function updateChart() {
 
     chart.data.labels.shift();
 
-    chart.data.datasets.forEach(d => d.data.shift());
+    chart.data.datasets.forEach(dataset => {
+      dataset.data.shift();
+    });
 
   }
 
   chart.update("none");
+
 }
 
-/* ==================================
-       SENSOR DATA LISTENERS
-================================== */
+/* ====================================
+       DATE AND TIME CORRECTION
+==================================== */
 
-function connectListeners() {
+function parseEventDateTime(event) {
 
-  /* TEMPERATURE */
+  let date = event.date || "--";
+  let time = event.time || "--";
 
-  onValue(ref(db, "SensorData/Temperature"), snapshot => {
+  let timestamp =
+    event.timestamp ||
+    event.dateTime ||
+    "";
 
-    const value = snapshot.val();
+  if (
+    time.includes(" ") &&
+    date === "--"
+  ) {
 
-    if (typeof value !== "number" || !Number.isFinite(value)) return;
+    timestamp = time;
 
-    temperature = value;
+  }
 
-    lastSensorReceived = Date.now();
+  const match = String(timestamp).match(
+    /^(\d{2}-\d{2}-\d{4})[ T](\d{2}:\d{2}:\d{2})$/
+  );
 
-    $("temperature").textContent = value.toFixed(1) + " °C";
+  if (match) {
 
-    updateChart();
-    updateAI();
-    updateHealth();
+    if (date === "--") date = match[1];
 
-  }, error => console.error("Temperature:", error));
-
-  /* HUMIDITY */
-
-  onValue(ref(db, "SensorData/Humidity"), snapshot => {
-
-    const value = snapshot.val();
-
-    if (typeof value !== "number" || !Number.isFinite(value)) return;
-
-    humidity = value;
-
-    lastSensorReceived = Date.now();
-
-    $("humidity").textContent = value.toFixed(0) + " %";
-
-    updateChart();
-    updateAI();
-    updateHealth();
-
-  }, error => console.error("Humidity:", error));
-
-  /* UPDATED TIME */
-
-  onValue(ref(db, "SensorData/UpdatedAt"), snapshot => {
-
-    $("updatedAt").textContent = snapshot.val() || "No update";
-
-  });
-
-  /* HV STATUS */
-
-  onValue(ref(db, "SystemStatus/HV_Status"), snapshot => {
-
-    hv = snapshot.val() || "UNKNOWN";
-
-    if (hv === "NORMAL" || hv === "FAULT") {
-      setStatus("hvStatus", hv, "NORMAL");
-    } else {
-      setWaiting("hvStatus", hv);
+    if (time === "--" || time.includes(" ")) {
+      time = match[2];
     }
 
-    $("alertBox").classList.toggle("show", hv === "FAULT");
+  } else if (timestamp) {
 
-    updateAI();
-    updateHealth();
+    const parsed = new Date(timestamp);
 
-  });
+    if (!isNaN(parsed.getTime())) {
 
-  /* RELAY */
+      if (date === "--") {
+        date = parsed.toLocaleDateString("en-GB");
+      }
 
-  onValue(ref(db, "SystemStatus/Relay"), snapshot => {
+      if (time === "--" || time.includes(" ")) {
+        time = parsed.toLocaleTimeString("en-GB");
+      }
 
-    relay = snapshot.val() || "UNKNOWN";
-
-    if (relay === "NORMAL" || relay === "TRIPPED") {
-      setStatus("relayStatus", relay, "NORMAL");
-    } else {
-      setWaiting("relayStatus", relay);
     }
 
-    updateAI();
-    updateHealth();
+  }
 
-  });
+  return {
+    date,
+    time,
+    timestamp: timestamp || "--"
+  };
 
-  /* WIFI */
+}
 
-  onValue(ref(db, "SystemStatus/WiFi_Status"), snapshot => {
+/* ====================================
+       EVENT DATA NORMALIZATION
+==================================== */
 
-    wifi = snapshot.val() || "UNKNOWN";
+function normalizeEvent(key, event) {
 
-    if (wifi === "CONNECTED" || wifi === "DISCONNECTED") {
-      setStatus("wifiStatus", wifi, "CONNECTED");
-    } else {
-      setWaiting("wifiStatus", wifi);
-    }
+  const dt = parseEventDateTime(event);
 
-    updateAI();
-    updateHealth();
+  const reason =
+    event.reason ||
+    "Lightning / High Voltage Event Detected";
 
-  });
+  const originalStatus = event.status || "";
 
-  /* ==================================
-             COMPLETE FAULT HISTORY
-  ================================== */
-
-  onValue(ref(db, "FaultLogs"), snapshot => {
-
-    const data = snapshot.val();
-
-    const table = $("faultTable");
-
-    table.innerHTML = "";
-
-    if (!data) {
-
-      allFaultRecords = [];
-
-      $("faultCount").textContent = "0";
-
-      $("recordCount").textContent = "Total Records: 0";
-
-      table.innerHTML =
-        '<tr><td colspan="11" class="empty">No fault records found</td></tr>';
-
-      return;
-    }
-
-    const records = Object.entries(data)
-
-      .filter(([key, value]) =>
-        /^fault_\d+$/.test(key) &&
-        value &&
-        typeof value === "object"
+  const lightningStatus =
+    event.hvStatus ||
+    (
+      /fault|lightning|high voltage/i.test(
+        reason + " " + originalStatus
       )
+        ? "DETECTED"
+        : "UNKNOWN"
+    );
 
-      .sort((a, b) =>
-        Number(b[0].replace("fault_", "")) -
-        Number(a[0].replace("fault_", ""))
-      );
+  const isolationStatus =
+    event.relayStatus ||
+    (
+      /trip/i.test(originalStatus)
+        ? "ISOLATED"
+        : "UNKNOWN"
+    );
 
-    allFaultRecords = records.map(([key, fault]) => ({
+  return {
 
-      id: fault.faultID ?? key,
+    id: event.faultID || event.eventID || key,
 
-      date: fault.date ?? "--",
+    date: dt.date,
 
-      time: fault.time ?? fault.timestamp ?? "--",
+    time: dt.time,
 
-      temperature: fault.temperature ?? "--",
+    timestamp: dt.timestamp,
 
-      humidity: fault.humidity ?? "--",
+    temperature: event.temperature ?? "--",
 
-      reason: fault.reason ?? "--",
+    humidity: event.humidity ?? "--",
 
-      hvStatus: fault.hvStatus ?? "--",
+    reason: reason,
 
-      relayStatus: fault.relayStatus ?? fault.status ?? "--",
+    lightningStatus: lightningStatus,
 
-      wifiStatus: fault.wifiStatus ?? "--",
+    isolationStatus: isolationStatus,
 
-      status: fault.status ?? "--",
+    wifiStatus: event.wifiStatus || "NOT RECORDED",
 
-      uptime: fault.uptime ?? "--"
+    status: originalStatus || "NOT RECORDED",
 
-    }));
+    uptime: event.uptime ?? "NOT RECORDED"
 
-    $("faultCount").textContent =
-      data.totalFaults ?? records.length;
-
-    renderFaultTable();
-
-  }, error => console.error("Fault history:", error));
+  };
 
 }
 
-/* ==================================
-          SEARCH & TABLE DISPLAY
-================================== */
+/* ====================================
+       EVENT HISTORY DISPLAY
+==================================== */
 
-function renderFaultTable() {
+function renderEventTable() {
 
   const table = $("faultTable");
 
-  const query = $("faultSearch").value.trim().toLowerCase();
+  const query = $("faultSearch")
+    .value
+    .trim()
+    .toLowerCase();
 
-  const filtered = allFaultRecords.filter(fault =>
-    Object.values(fault).some(value =>
+  table.innerHTML = "";
+
+  const filtered = allFaultRecords.filter(event => {
+
+    return Object.values(event).some(value =>
       String(value).toLowerCase().includes(query)
-    )
-  );
+    );
+
+  });
 
   $("recordCount").textContent =
     "Showing " + filtered.length +
     " of " + allFaultRecords.length + " Records";
 
-  table.innerHTML = "";
+  if (!filtered.length) {
 
-  if (filtered.length === 0) {
-
-    table.innerHTML =
-      '<tr><td colspan="11" class="empty">No matching fault records</td></tr>';
+    table.innerHTML = `
+      <tr>
+        <td colspan="11" class="empty">
+          No matching lightning events found
+        </td>
+      </tr>
+    `;
 
     return;
+
   }
 
-  filtered.forEach(fault => {
+  filtered.forEach(event => {
 
     const row = document.createElement("tr");
 
     const values = [
 
-      fault.id,
-      fault.date,
-      fault.time,
-      fault.temperature === "--" ? "--" : fault.temperature + " °C",
-      fault.humidity === "--" ? "--" : fault.humidity + " %",
-      fault.reason,
-      fault.hvStatus,
-      fault.relayStatus,
-      fault.wifiStatus,
-      fault.status,
-      fault.uptime === "--" ? "--" : fault.uptime + " ms"
+      event.id,
+
+      event.date,
+
+      event.time,
+
+      event.temperature === "--"
+        ? "--"
+        : event.temperature + " °C",
+
+      event.humidity === "--"
+        ? "--"
+        : event.humidity + " %",
+
+      event.reason,
+
+      event.lightningStatus,
+
+      event.isolationStatus,
+
+      event.wifiStatus,
+
+      event.status,
+
+      event.uptime === "NOT RECORDED"
+        ? "NOT RECORDED"
+        : event.uptime + " ms"
 
     ];
 
-    values.forEach(value => {
+    values.forEach((value, index) => {
 
       const cell = document.createElement("td");
 
       cell.textContent = String(value);
+
+      if (index === 6 || index === 7) {
+
+        cell.style.color = "#ff4268";
+
+        cell.style.fontWeight = "700";
+
+      }
 
       row.appendChild(cell);
 
@@ -1032,36 +1261,136 @@ function renderFaultTable() {
 
 }
 
-$("faultSearch").addEventListener("input", renderFaultTable);
+/* ====================================
+       FIREBASE EVENT DATABASE
+==================================== */
 
-/* ==================================
-            CSV EXPORT
-================================== */
+function connectEventHistory() {
+
+  onValue(
+
+    ref(db, "FaultLogs"),
+
+    snapshot => {
+
+      const data = snapshot.val();
+
+      if (!data) {
+
+        allFaultRecords = [];
+
+        $("faultCount").textContent = "0";
+
+        renderEventTable();
+
+        return;
+
+      }
+
+      // Support both old and new event ID formats.
+      const records = Object.entries(data)
+
+        .filter(([key, value]) => {
+
+          return /^fault_?\d+$/i.test(key) &&
+            value !== null &&
+            typeof value === "object";
+
+        })
+
+        .sort((a, b) => {
+
+          const numberA = Number(a[0].match(/\d+/)[0]);
+
+          const numberB = Number(b[0].match(/\d+/)[0]);
+
+          return numberB - numberA;
+
+        });
+
+      allFaultRecords = records.map(([key, event]) => {
+
+        return normalizeEvent(key, event);
+
+      });
+
+      $("faultCount").textContent =
+        data.totalFaults ?? records.length;
+
+      renderEventTable();
+
+      console.log(
+        "Lightning Event History:",
+        allFaultRecords
+      );
+
+    },
+
+    error => {
+
+      console.error("Event Database Error:", error);
+
+      $("faultTable").innerHTML =
+        '<tr><td colspan="11">Firebase connection or permission error</td></tr>';
+
+    }
+
+  );
+
+}
+
+/* ====================================
+       SEARCH EVENT HISTORY
+==================================== */
+
+$("faultSearch").addEventListener(
+  "input",
+  renderEventTable
+);
+
+/* ====================================
+       EXPORT EVENT REPORT CSV
+==================================== */
 
 $("exportCSV").addEventListener("click", () => {
 
-  if (allFaultRecords.length === 0) {
+  if (!allFaultRecords.length) {
 
-    alert("No fault records available!");
+    alert("No event records available!");
 
     return;
+
   }
 
   const headers = [
-    "Fault ID",
+    "Event ID",
     "Date",
     "Time",
+    "Timestamp",
     "Temperature",
     "Humidity",
-    "Reason",
-    "HV Status",
-    "Relay Status",
+    "Detection Reason",
+    "Lightning Status",
+    "Isolation Status",
     "WiFi Status",
-    "Status",
+    "Event Result",
     "Uptime"
   ];
 
-  const keys = Object.keys(allFaultRecords[0]);
+  const keys = [
+    "id",
+    "date",
+    "time",
+    "timestamp",
+    "temperature",
+    "humidity",
+    "reason",
+    "lightningStatus",
+    "isolationStatus",
+    "wifiStatus",
+    "status",
+    "uptime"
+  ];
 
   const escapeCSV = value =>
     '"' + String(value).replace(/"/g, '""') + '"';
@@ -1070,8 +1399,8 @@ $("exportCSV").addEventListener("click", () => {
 
     headers.map(escapeCSV).join(","),
 
-    ...allFaultRecords.map(record =>
-      keys.map(key => escapeCSV(record[key])).join(",")
+    ...allFaultRecords.map(event =>
+      keys.map(key => escapeCSV(event[key])).join(",")
     )
 
   ].join("\r\n");
@@ -1087,7 +1416,7 @@ $("exportCSV").addEventListener("click", () => {
 
   link.href = url;
 
-  link.download = "NEURO_HV_Fault_History.csv";
+  link.download = "LIGHTNING_DETECTION_EVENT_HISTORY.csv";
 
   link.click();
 
@@ -1095,9 +1424,148 @@ $("exportCSV").addEventListener("click", () => {
 
 });
 
-/* ==================================
-          FIREBASE AUTHENTICATION
-================================== */
+/* ====================================
+       FIREBASE SENSOR LISTENERS
+==================================== */
+
+function connectFirebaseListeners() {
+
+  /* TEMPERATURE */
+
+  onValue(ref(db, "SensorData/Temperature"), snapshot => {
+
+    const value = snapshot.val();
+
+    if (typeof value !== "number" || !Number.isFinite(value)) return;
+
+    temperature = value;
+
+    lastSensorReceived = Date.now();
+
+    $("temperature").textContent =
+      value.toFixed(1) + " °C";
+
+    updateChart();
+    updateAI();
+    updateHealth();
+
+  }, error => console.error("Temperature error:", error));
+
+  /* HUMIDITY */
+
+  onValue(ref(db, "SensorData/Humidity"), snapshot => {
+
+    const value = snapshot.val();
+
+    if (typeof value !== "number" || !Number.isFinite(value)) return;
+
+    humidity = value;
+
+    lastSensorReceived = Date.now();
+
+    $("humidity").textContent =
+      value.toFixed(1) + " %";
+
+    updateChart();
+    updateAI();
+    updateHealth();
+
+  }, error => console.error("Humidity error:", error));
+
+  /* SENSOR UPDATE TIME */
+
+  onValue(ref(db, "SensorData/UpdatedAt"), snapshot => {
+
+    $("updatedAt").textContent =
+      snapshot.val() || "No update";
+
+  });
+
+  /* LIGHTNING DETECTION */
+
+  onValue(ref(db, "SystemStatus/HV_Status"), snapshot => {
+
+    hv = snapshot.val() || "UNKNOWN";
+
+    if (hv === "NORMAL") {
+
+      setStatus("hvStatus", "NO EVENT", "NO EVENT");
+
+    } else if (hv === "FAULT") {
+
+      setStatus("hvStatus", "DETECTED", "NO EVENT");
+
+    } else {
+
+      setWaiting("hvStatus", hv);
+
+    }
+
+    $("alertBox").classList.toggle(
+      "show",
+      hv === "FAULT"
+    );
+
+    updateAI();
+    updateHealth();
+
+  });
+
+  /* AUTOMATIC ISOLATION */
+
+  onValue(ref(db, "SystemStatus/Relay"), snapshot => {
+
+    relay = snapshot.val() || "UNKNOWN";
+
+    if (relay === "NORMAL") {
+
+      setStatus("relayStatus", "CONNECTED", "CONNECTED");
+
+    } else if (relay === "TRIPPED") {
+
+      setStatus("relayStatus", "ISOLATED", "CONNECTED");
+
+    } else {
+
+      setWaiting("relayStatus", relay);
+
+    }
+
+    updateAI();
+    updateHealth();
+
+  });
+
+  /* WIFI */
+
+  onValue(ref(db, "SystemStatus/WiFi_Status"), snapshot => {
+
+    wifi = snapshot.val() || "UNKNOWN";
+
+    if (wifi === "CONNECTED" || wifi === "DISCONNECTED") {
+
+      setStatus("wifiStatus", wifi, "CONNECTED");
+
+    } else {
+
+      setWaiting("wifiStatus", wifi);
+
+    }
+
+    updateAI();
+    updateHealth();
+
+  });
+
+  /* PERMANENT EVENT HISTORY */
+
+  connectEventHistory();
+
+}
+
+/* ====================================
+       FIREBASE AUTHENTICATION
+==================================== */
 
 async function startDashboard() {
 
@@ -1109,9 +1577,9 @@ async function startDashboard() {
 
     $("authStatus").textContent = "AUTHENTICATED";
 
-    console.log("Firebase Authentication Successful");
+    console.log("Firebase Connected Successfully");
 
-    connectListeners();
+    connectFirebaseListeners();
 
   } catch (error) {
 
@@ -1122,7 +1590,7 @@ async function startDashboard() {
     $("connection").textContent = "ERROR";
 
     $("aiMessage").textContent =
-      "Authentication failed. Check Firebase settings and authorized domains.";
+      "Firebase authentication failed. Check Authentication, authorized domains and database rules.";
 
     $("aiStatus").textContent = "CONNECTION ERROR";
 
@@ -1130,13 +1598,14 @@ async function startDashboard() {
 
 }
 
-/* ==================================
-                 CLOCK
-================================== */
+/* ====================================
+       CLOCK AND STARTUP
+==================================== */
 
 function updateClock() {
 
-  $("clock").textContent = new Date().toLocaleTimeString();
+  $("clock").textContent =
+    new Date().toLocaleTimeString();
 
 }
 
